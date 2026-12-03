@@ -1,6 +1,6 @@
 # OpenYAMM 繁體中文版（初版，待校訂）
 
-[English / 上游原始說明](README.md) · [上游專案](https://github.com/pjasicek/openyamm) ·
+[繁體中文首頁](README.md) · [English / 上游原始說明](README.en.md) · [上游專案](https://github.com/pjasicek/openyamm) ·
 [本 fork](https://github.com/sanlows/openyamm) · [研究與驗證紀錄](devdocs/ZH_TW_RESEARCH.md)
 
 本 fork 新增獨立的 `zh-tw` 繁體中文語系。它以本次上游版本的 `zh-cn` 譯文為基礎，使用

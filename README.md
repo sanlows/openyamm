@@ -1,320 +1,324 @@
 # OpenYAMM
 
-[繁體中文說明與初版語系](README.zh-TW.md) (Traditional Chinese draft in this fork; pending human review).
+繁體中文（預設） · [English](README.en.md) · [繁體語系使用與維護說明](README.zh-TW.md)
 
-OpenYAMM is Open Yet Another Might and Magic: a modern C++ reimplementation of
-Might and Magic VI, VII, and VIII, inspired by MMMerge and built on an engine
-that started from Might and Magic VIII.
+本儲存庫是 [pjasicek/openyamm](https://github.com/pjasicek/openyamm) 的繁體中文 fork。
+新增的遊戲繁體語系目前是自動轉換初版，仍待人工校訂與遊戲內驗收。
 
-It uses the original game data with HD artwork, 3D monsters, a new interface,
-modern rendering, and UX improvements.
+OpenYAMM 的全名是 Open Yet Another Might and Magic，是以現代 C++ 重新實作《魔法門 VI、VII、VIII》
+的專案。它受到 MMMerge 啟發，採用最初源自《魔法門 VIII》的引擎。
 
-![A ship and its reflection at Emerald Island](res/showcase/world-emerald-island.webp)
+專案使用原版遊戲資料，搭配高畫質美術、3D 怪物、全新介面、現代渲染與操作體驗改進。
 
-## Status
+![翡翠島的船隻與水面倒影](res/showcase/world-emerald-island.webp)
 
-OpenYAMM is playable across Might and Magic VI, VII, and VIII, including
-continent travel between the games. Windows, Linux, Android, macOS and iOS builds
-are supported.
+## 開發狀態
 
-The games share combat, spells, dialogue, quests, inventory, party state, and
-save/load systems. Development is active, with ongoing work on gameplay
-compatibility, polish, tooling, and the editor.
+依上游 README 的說明，OpenYAMM 可遊玩《魔法門 VI、VII、VIII》，並支援在不同遊戲的大陸之間旅行。
+支援 Windows、Linux、Android、macOS 與 iOS 建置。
 
-A rebuild of Might and Magic IX as a fourth continent is in progress. It is not
-part of the releases yet.
+各遊戲共用戰鬥、法術、對話、任務、物品欄、隊伍狀態與存讀檔系統。專案持續開發中，
+目前仍在改善玩法相容性、細節、工具與編輯器。
 
-## Features
+上游 README 將《魔法門 IX》重製描述為開發中的第四塊大陸，並註明尚未包含於發行版。
+這段狀態與目前儲存庫的部分內容已有時間落差，實際可玩內容請以指定版本的發行說明為準；
+詳見[研究紀錄](devdocs/ZH_TW_RESEARCH.md)。
 
-- 3D animated monsters and NPCs across all the games
-- HD textures, items, equipment, portraits, and interface backgrounds
-- Blended terrain, grass, a new sky, rain and snow
-- Water reflections, lightmaps, shadows, and 3D decorations
-- New spell and hit effects
-- New HUD, menus, inventory, dialogue, and journal screens
-- Real-time and turn-based combat, with battle orders for each party member
-- Enemy health bars, floating damage, and party recovery indicators
-- Interface in English, Czech, German, Spanish, French, Polish, Russian and Chinese
-- Optional MAW ruleset
-- Android touch controls and context actions
+## 功能特色
 
-## Screenshots
+- 各遊戲的怪物與 NPC 採用 3D 動畫
+- 高畫質材質、物品、裝備、肖像與介面背景
+- 混合地形、草地、全新天空、雨雪天候
+- 水面反射、光照貼圖、陰影與 3D 裝飾物
+- 全新的法術與命中特效
+- 全新的 HUD、選單、物品欄、對話與日誌畫面
+- 即時與回合制戰鬥，並可替各隊員設定戰鬥指令
+- 敵人血條、浮動傷害數字與隊伍恢復狀態指示
+- 上游提供英文、捷克文、德文、西班牙文、法文、波蘭文、俄文及簡體中文介面；本 fork 另增繁體中文初版
+- 可選用 MAW 規則
+- Android 觸控操作與情境動作
 
-### Worlds
+## 遊戲截圖
 
-**New Sorpigal**
+### 世界場景
 
-![New Sorpigal from above](res/showcase/world-new-sorpigal.webp)
+**新索匹格（New Sorpigal）**
 
-**Dagger Wound Island at dusk**
+![從高處俯瞰新索匹格](res/showcase/world-new-sorpigal.webp)
 
-![Palm trees and huts on Dagger Wound Island under a red evening sky](res/showcase/world-dagger-wound.webp)
+**暮色中的匕首創傷島（Dagger Wound Island）**
 
-**Snowfall in the Frozen Highlands**
+![紅色晚霞下的棕櫚樹與島上小屋](res/showcase/world-dagger-wound.webp)
 
-![Snow falling on the town in the Frozen Highlands](res/showcase/world-frozen-highlands.webp)
+**冰凍高地（Frozen Highlands）的降雪**
+
+![雪花飄落在冰凍高地的小鎮](res/showcase/world-frozen-highlands.webp)
 
 <details>
-<summary>More worlds</summary>
+<summary>更多世界場景</summary>
 
-**Free Haven**
+**自由港（Free Haven）**
 
-![Free Haven and its harbor](res/showcase/world-free-haven.webp)
+![自由港與港灣](res/showcase/world-free-haven.webp)
 
-**Shadowspire**
+**暗影尖塔（Shadowspire）**
 
-![The town of Shadowspire under a grey sky](res/showcase/world-shadowspire.webp)
+![灰色天空下的暗影尖塔城鎮](res/showcase/world-shadowspire.webp)
 
-**Ravenshore and its crystal**
+**渡鴉海岸（Ravenshore）與水晶**
 
-![The red crystal in the middle of Ravenshore](res/showcase/world-ravenshore.webp)
+![渡鴉海岸中央的紅色水晶](res/showcase/world-ravenshore.webp)
 
 </details>
 
-### Combat
+### 戰鬥
 
-**Red dragon and wyrm in Dragonsand**
+**龍沙地（Dragonsand）的紅龍與巨龍**
 
-![A Fireball bursting next to a flying red dragon, with a wyrm on the ground](res/showcase/combat-dragon.webp)
+![火球在飛行的紅龍旁爆炸，地面上另有一頭巨龍](res/showcase/combat-dragon.webp)
 
-**Meteor Shower on two Titans in the Bracada Desert**
+**布拉卡達沙漠（Bracada Desert）中對兩名泰坦施放流星雨**
 
-![Meteors falling around two Titans in front of a stone arch](res/showcase/combat-titans.webp)
+![石拱門前的兩名泰坦受到流星攻擊](res/showcase/combat-titans.webp)
 
-**Lightning Bolt through a goblin pack**
+**閃電穿過哥布林群**
 
-![Lightning Bolt hitting goblins and a goblin shaman, with health bars and damage numbers](res/showcase/combat-goblins.webp)
+![閃電擊中哥布林與哥布林薩滿，畫面顯示血條與傷害數字](res/showcase/combat-goblins.webp)
 
-### Interface
+### 遊戲介面
 
-**Inventory**
+**物品欄**
 
-![Inventory and paperdoll of an Arch Mage](res/showcase/ui-inventory.webp)
+![大法師的物品欄與角色裝備畫面](res/showcase/ui-inventory.webp)
 
-**Spellbook**
+**法術書**
 
-![The Fire Magic page of the spellbook](res/showcase/ui-spellbook.webp)
+![法術書中的火系魔法頁面](res/showcase/ui-spellbook.webp)
 
-**Battle orders**
+**戰鬥指令**
 
-![Battle Orders window with an Incinerate order and its conditions](res/showcase/ui-battle-orders.webp)
+![戰鬥指令視窗中的焚化術指令及其條件](res/showcase/ui-battle-orders.webp)
 
 <details>
-<summary>More interface screenshots</summary>
+<summary>更多介面截圖</summary>
 
-**Party creation**
+**建立隊伍**
 
-![Party creation screen with attributes, skills and the paperdoll](res/showcase/menu-party-creation.webp)
+![建立隊伍畫面中的屬性、技能與角色裝備預覽](res/showcase/menu-party-creation.webp)
 
-**Main menu**
+**主選單**
 
-![Main menu](res/showcase/menu-main.webp)
+![遊戲主選單](res/showcase/menu-main.webp)
 
-**Choosing the starting continent**
+**選擇起始大陸**
 
-![Enroth, Antagarich, Jadame and Chedian as starting continents](res/showcase/menu-continents.webp)
+![可選擇恩洛斯、安塔加里奇、賈達姆及切迪安作為起始大陸](res/showcase/menu-continents.webp)
 
-**Quick reference**
+**隊伍速覽**
 
-![Quick reference with the party's level, HP, SP, attack and skills](res/showcase/ui-quick-reference.webp)
+![隊伍速覽顯示等級、生命、魔力、攻擊與技能](res/showcase/ui-quick-reference.webp)
 
-**Scrolls carried by the party**
+**隊伍攜帶的卷軸**
 
-![Scroll list opened from the bottom bar](res/showcase/ui-scrolls.webp)
+![從底部工具列開啟的卷軸清單](res/showcase/ui-scrolls.webp)
 
-**Resting**
+**休息**
 
-![Rest screen with the hourglass](res/showcase/ui-rest.webp)
+![含沙漏圖示的休息畫面](res/showcase/ui-rest.webp)
 
-**Dialogue**
+**對話**
 
-![Conversation with S'ton at the start of Might and Magic VIII](res/showcase/ui-dialogue.webp)
+![魔法門 VIII 開場時與 S'ton 的對話](res/showcase/ui-dialogue.webp)
 
 </details>
 
-### Might and Magic IX rebuild (in progress)
+### 《魔法門 IX》重製（持續開發中）
 
 **Thjorgard**
 
-![Cobbled plaza in front of the Thjorgard town hall](res/showcase/mm9-thjorgard.webp)
+![Thjorgard 市政廳前的石板廣場](res/showcase/mm9-thjorgard.webp)
 
-**Skeleton Warriors in Thjorgard**
+**Thjorgard 的骷髏戰士**
 
-![Skeleton Warriors hit by a Fireball in a Thjorgard street](res/showcase/combat-mm9-skeletons.webp)
+![Thjorgard 街道上的骷髏戰士遭到火球攻擊](res/showcase/combat-mm9-skeletons.webp)
 
-**The inn at Drangheim**
+**Drangheim 的旅店**
 
-![Innkeeper behind the bar of the Drangheim inn](res/showcase/mm9-drangheim-inn.webp)
+![Drangheim 旅店吧檯後方的老闆](res/showcase/mm9-drangheim-inn.webp)
 
 ### Android
 
 <details>
-<summary>Android screenshots</summary>
+<summary>Android 截圖</summary>
 
-**Touch controls**
+**觸控操作**
 
-![Android gameplay in New Sorpigal with touch controls](res/showcase/android-gameplay.webp)
+![Android 版在新索匹格使用觸控操作的遊戲畫面](res/showcase/android-gameplay.webp)
 
-**Shop interaction**
+**商店互動**
 
-![Touch targeting and the shop interaction button](res/showcase/android-shop.webp)
+![觸控選取目標與商店互動按鈕](res/showcase/android-shop.webp)
 
-**NPC interaction**
+**NPC 互動**
 
-![NPC target highlight and the conversation button](res/showcase/android-npc.webp)
+![NPC 目標反白與對話按鈕](res/showcase/android-npc.webp)
 
 </details>
 
-## Assets
+## 遊戲素材
 
-Development assets are loaded from:
+開發素材由下列目錄載入：
 
 ```text
 assets_dev/
 ```
 
-The default development layout is:
+預設的開發目錄配置如下：
 
 ```text
 assets_dev/
-  engine/             shared tables, scripts and presentation
-  worlds/mm6/         world-local maps and presentation
+  engine/             共用資料表、腳本與呈現資源
+  worlds/mm6/         各世界專屬的地圖與呈現資源
   worlds/mm7/
   worlds/mm8/
 ```
 
-Runtime packages can be distributed as ZIP archives under:
+執行時使用的內容可打包為 ZIP，放在：
 
 ```text
 assets/
 ```
 
-The engine keeps practical original asset formats such as TXT gameplay tables, BMP-style
-art assets, WAV sound effects, MP3/FLAC music, and OGV video. Legacy archive and video
-container formats are replaced for runtime use.
+引擎保留實用的原始素材格式，例如 TXT 遊戲資料表、BMP 類型美術、WAV 音效、MP3/FLAC 音樂與
+OGV 影片。執行時不再使用舊式封裝檔與影片容器格式。
 
-Runtime assets and the prebuilt Android sprite profile are stored directly
-in Git, so a normal clone can build and launch against `assets_dev` and CI can package
-Android without texture encoding or Git LFS. The lossless sprite inputs, creature
-master bank, original extractions and editor assets are optional local authoring
-data. See [asset storage and optional review tools](tools/ASSET_STORAGE.md).
-The MM9 world payload is currently local and is excluded from the portable checkout.
+上游將執行素材與預先建置的 Android 精靈圖設定直接存入 Git，因此一般完整複製的儲存庫可使用
+`assets_dev` 建置並啟動，CI 也能在不重新編碼材質或使用 Git LFS 的情況下打包 Android。
+無損精靈圖來源、生物原始素材庫、原始擷取資料與編輯器素材則屬可選的本機製作資料。
+詳見[素材儲存與可選檢視工具](tools/ASSET_STORAGE.md)。
+上游 README 註明 MM9 世界資料保留於本機，未納入可攜式 checkout；實際內容請依版本確認。
 
-## Building
+## 建置方式
 
-The engine uses C++20, SDL3, bgfx, PhysicsFS, FFmpeg, and Lua. Gameplay tables
-use tab-separated text, and scene and UI layouts use YAML.
+引擎使用 C++20、SDL3、bgfx、PhysicsFS、FFmpeg 與 Lua。遊戲資料表採用 Tab 分隔文字，
+場景與介面配置採用 YAML。
 
-Native macOS and iPhone/iPad builds (Metal renderer, `.app` bundles, the touch
-interface on iOS): see [Building for macOS and iOS](BUILDING-APPLE.md).
+macOS 與 iPhone/iPad 原生建置（Metal 渲染、`.app` 套件、iOS 觸控介面）請參考
+[macOS 與 iOS 建置說明](BUILDING-APPLE.md)。
 
-Requirements:
+需求：
 
-- CMake 3.22 or newer
-- C++20 compiler
-- Git and Python 3.11 or newer
-- standard native build tools for your platform
+- CMake 3.22 或更新版本
+- 支援 C++20 的編譯器
+- Git 與 Python 3.11 或更新版本
+- 作業平台所需的原生建置工具
 
-CMake fetches and builds the project dependencies, including Lua 5.4. A separate
-system Lua development package is not required.
+CMake 會取得並建置專案依賴套件，包括 Lua 5.4，無須另外安裝系統 Lua 開發套件。
 
-Configure and build:
+設定與建置（以下保留上游指令）：
 
 ```sh
 cmake -S . -B build
 cmake --build build --target openyamm -j25
 ```
 
-Run:
+在此儲存庫協作時，另請遵循 [AGENTS.md](AGENTS.md) 的資源限制與建置規範。
+實際並行數應配合電腦資源調整。
+
+執行：
 
 ```sh
 ./build/game/openyamm
 ```
 
-Build tests:
+建置並執行測試：
 
 ```sh
 cmake --build build --target openyamm_unit_tests -j25
 ./build/tests/openyamm_unit_tests
 ```
 
-Map Studio, the map editor (`openyamm-studio/`), builds in its own tree; see its
-[README](openyamm-studio/README.md):
+地圖編輯器 Map Studio（`openyamm-studio/`）使用獨立的建置目錄，詳見其
+[README](openyamm-studio/README.md)：
 
 ```sh
 openyamm-studio/build.sh
 ```
 
-## Visual Checks
+## 畫面驗證
 
-For repeatable visual checks, see [Desktop runs and native screenshot tours](tools/RUN_GAME.md).
-The game can save PNGs directly through bgfx, including the HUD, on Wayland or X11. Use the debug
-console command `screenshot [name]`, launch-time capture settings, or a YAML tour to capture several
-camera poses in one run. Ready-to-run MM6/MM7/MM8 water viewpoints are in
-[`tools/screenshot_tours/`](tools/screenshot_tours/).
+可重現的畫面驗證流程請參考[桌面執行與原生截圖巡覽](tools/RUN_GAME.md)。
+遊戲可透過 bgfx 直接儲存包含 HUD 的 PNG 截圖，支援 Wayland 與 X11。
+可使用除錯主控台指令 `screenshot [name]`、啟動時擷取設定，或 YAML 巡覽檔，
+在一次執行中擷取多個攝影機視角。MM6/MM7/MM8 的水面預設視角位於
+[`tools/screenshot_tours/`](tools/screenshot_tours/)。
 
-## Releases and Updates
+## 發行版本與更新
 
-Releases are built, checked, signed and published by the
-[Packages](https://github.com/pjasicek/openyamm/actions/workflows/packages.yml) workflow when a `vX.Y` tag is pushed
-(after an approval), to `https://jasicek.net/openyamm/` and GitHub Releases; see [Releases](packaging/RELEASE.md) and
-[Incremental updates](packaging/UPDATER_PLAN.md). Every push to `main` builds and checks the same packages without publishing.
+以下描述的是**上游的發行流程**；本 fork 尚未提供自己的安裝包或更新服務。
 
-Players download a small package: `OpenYAMM-X.Y-windows-x64.zip`, `OpenYAMM-X.Y-linux-x64.tar.gz` (any distribution
-with glibc 2.35 or newer; everything else is linked into the game) or the Android APK. The first start downloads the
-game content, and the game updates itself afterwards, downloading only the content packs that changed.
+上游推送 `vX.Y` 標籤後，會在核准後由
+[Packages 工作流程](https://github.com/pjasicek/openyamm/actions/workflows/packages.yml)
+建置、檢查、簽署並發布至 `https://jasicek.net/openyamm/` 與 GitHub Releases。
+詳見[發行說明](packaging/RELEASE.md)與[增量更新設計](packaging/UPDATER_PLAN.md)。
+依上游設定，每次推送至 `main` 也會建置並檢查相同套件，但不發布。
+fork 的工作流程仍取決於自己的啟用狀態與設定。
 
-On Windows and Linux, saves, `settings.ini` and `openyamm.log` live in the extracted folder next to the game, and
-updates never touch them; on Android they live in the app's external storage. `settings.ini` holds only the values a
-player changed; every other setting follows the game's defaults, including defaults a later release changes. The Load
-screen imports saves from another installation folder and opens the data folder. Each run rewrites `openyamm.log` with
-everything the game prints, so a failed start or a crash can be diagnosed without a console; headless commands keep
-no log file.
+玩家下載小型啟動套件，例如 `OpenYAMM-X.Y-windows-x64.zip`、
+`OpenYAMM-X.Y-linux-x64.tar.gz`（需要 glibc 2.35 或更新版本，其餘依賴已連結至遊戲），
+或 Android APK。首次啟動會下載遊戲內容，之後自動更新時只下載有變動的內容包。
 
-## Useful CMake Options
+Windows 與 Linux 的存檔、`settings.ini` 和 `openyamm.log` 位於解壓縮後的遊戲目錄，
+更新不會修改它們；Android 則儲存在應用程式的外部儲存空間。
+`settings.ini` 只記錄玩家修改過的值，其餘設定採用遊戲預設值，也會隨之後版本的預設值更新。
+讀取存檔畫面可從其他安裝目錄匯入存檔，並開啟資料目錄。
+每次執行會重新寫入 `openyamm.log`，記錄遊戲輸出，方便在沒有主控台時診斷啟動失敗或當機；
+無介面的命令不保留記錄檔。
 
-```text
-OPENYAMM_BUILD_TOOLS=ON       Build asset and data tooling
-OPENYAMM_BUILD_TESTS=ON       Build unit tests
-OPENYAMM_DEV_ASSETS_DIR=...   Override the development asset directory
-OPENYAMM_USE_SYSTEM_SDL3=ON   Use an installed SDL3 package
-```
-
-## Repository Layout
+## 常用 CMake 選項
 
 ```text
-engine/              shared runtime systems
-game/                game application and gameplay systems
-core/                code the game shares with Map Studio (map formats, scenes, collision, map builds)
-tools/               asset cooking, reusable review apps and development tools
-tests/               unit and regression tests
-assets_dev/          development asset root
-assets_cooked/android/sprites_new/  prebuilt Android creature GPU packages
-assets_source/       optional authoring banks (local; selected binaries can use LFS)
-assets_editor_dev/   optional local editor asset root
-level_generation/    optional local generation projects (excluded from Git)
-reference/           local behavioral/data references (excluded from Git and LFS)
-res/                 README screenshots
+OPENYAMM_BUILD_TOOLS=ON       建置素材與資料工具
+OPENYAMM_BUILD_TESTS=ON       建置單元測試
+OPENYAMM_DEV_ASSETS_DIR=...   指定開發素材目錄
+OPENYAMM_USE_SYSTEM_SDL3=ON   使用系統已安裝的 SDL3 套件
 ```
 
-## License
+## 儲存庫目錄配置
 
-OpenYAMM's original source code, build scripts, tests, and documentation are licensed under the
-**GNU General Public License, version 3 or later** (`GPL-3.0-or-later`), unless otherwise stated.
-Copyright (C) 2026 Petr Jasicek (pjasicek).
+```text
+engine/              共用執行系統
+game/                遊戲應用程式與玩法系統
+core/                遊戲與 Map Studio 共用程式碼（地圖格式、場景、碰撞、地圖建置）
+tools/               素材處理、共用檢視應用程式與開發工具
+tests/               單元測試與回歸測試
+assets_dev/          開發素材根目錄
+assets_cooked/android/sprites_new/  預先建置的 Android 生物 GPU 資源包
+assets_source/       可選的製作素材庫（本機；部分二進位檔可使用 LFS）
+assets_editor_dev/   可選的本機編輯器素材根目錄
+level_generation/    可選的本機生成專案（上游 README 標示為不納入 Git）
+reference/           本機行為與資料參考（不納入 Git 或 LFS）
+res/                 README 截圖
+```
 
-See [LICENSE](LICENSE) for the full license and [COPYRIGHT](COPYRIGHT) for the attribution and scope.
-Distributors must preserve the applicable copyright notices and make the corresponding source available
-as required by the GPL. OpenYAMM is provided without warranty.
+## 授權
 
-Third-party dependencies retain their own licenses. Original Might and Magic assets, imported game data,
-and their converted or restored versions are not covered by the OpenYAMM code license; their distribution
-requires the appropriate rights from their respective rights holders.
+除另有聲明外，OpenYAMM 的原創程式碼、建置腳本、測試與文件採用
+**GNU 通用公共授權條款第 3 版或更新版本**（`GPL-3.0-or-later`）。
+Copyright (C) 2026 Petr Jasicek (pjasicek)。
 
-## Credits
+完整授權條款請見 [LICENSE](LICENSE)，署名及適用範圍請見 [COPYRIGHT](COPYRIGHT)。
+散布者必須保留適用的著作權聲明，並依 GPL 要求提供對應原始碼。OpenYAMM 不提供擔保。
+本中文說明不取代授權條款原文。
 
-OpenYAMM builds on years of work and research from the Might and Magic community,
-with thanks due to:
+第三方依賴保留各自的授權。原版《魔法門》素材、匯入遊戲資料，以及其轉換或修復版本，
+不在 OpenYAMM 程式碼授權的涵蓋範圍內；散布這些內容需取得各權利人的適當授權。
 
-- the OpenEnroth development team
-- Rodril and all MMMerge contributors
+## 致謝
+
+OpenYAMM 建立在《魔法門》社群多年的開發與研究成果之上，特別感謝：
+
+- OpenEnroth 開發團隊
+- Rodril 與所有 MMMerge 貢獻者
+
+本 fork 的簡體譯文來源、繁體轉換及字型署名另見[繁體語系說明](README.zh-TW.md)。
