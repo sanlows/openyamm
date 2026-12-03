@@ -1,0 +1,7 @@
+# Traditional Chinese draft derived from the upstream zh-cn text pack.
+# Original translation: 考拉粑粑 and EET-CHN-Voiceover contributors; see
+# zh-cn/language.yml, devdocs/LOCALIZATION.md and README.zh-TW.md.
+# Conversion: OpenCC s2twp; all converted translations require human review.
+# Fonts: unchanged LXGW WenKai, SIL OFL; no dubbed audio or game images copied.
+name: 繁體中文
+english_name: Traditional Chinese
